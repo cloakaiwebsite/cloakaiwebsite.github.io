@@ -1596,7 +1596,10 @@
   <div class="footer-disc">CloakAI is an assistive productivity tool. Users are solely responsible for complying with the rules and policies of any meeting, assessment, or organisation. CloakAI does not endorse misrepresentation of any kind.</div>
 </footer>
 <!-- PAYMENT MODAL -->
-<div id="pay-mo" class="mo" onclick="closeMo(event,'pay-mo')">
+<!-- No backdrop-tap-to-close here (unlike other .mo modals): on mobile, tapping the dimmed
+     area to dismiss the keyboard was closing the whole checkout mid-payment and losing the
+     half-entered order. A payment modal must only close via the explicit X button. -->
+<div id="pay-mo" class="mo">
   <div class="mc pm-card" style="max-width:460px;">
     <button class="close-mc" onclick="closeMo(null,'pay-mo')">&times;</button>
     <div class="mt">Complete Your Order</div>
@@ -1760,7 +1763,7 @@
   document.querySelectorAll('.faq-q').forEach(function(q){q.addEventListener('click',function(){var it=q.parentElement,was=it.classList.contains('open');document.querySelectorAll('.faq-item').forEach(function(f){f.classList.remove('open');});if(!was)it.classList.add('open');});});
   function openMo(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
   function closeMo(e,id){if(e&&e.target!==e.currentTarget)return;document.getElementById(id).classList.remove('open');document.body.style.overflow='';}
-  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;document.querySelectorAll('.mo.open').forEach(function(m){m.classList.remove('open');});document.body.style.overflow='';});
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var any=false;document.querySelectorAll('.mo.open').forEach(function(m){if(m.id==='pay-mo')return;/* never auto-close the checkout */m.classList.remove('open');any=true;});if(any)document.body.style.overflow='';});
   function toggleNav(){var b=document.getElementById('ham-btn'),n=document.getElementById('mnav');b.classList.toggle('open');n.classList.toggle('open');}
   // Quick plan picker for the mobile sticky bar. Rows are built from PLANS so the
   // prices stay in sync with the pricing cards automatically.
@@ -2086,7 +2089,7 @@
     var otp=(document.getElementById('pm-otp').value||'').trim();
     if(!otp||otp.length!==6||!/^\d+$/.test(otp)){_pmMsg('Please enter the 6-digit code sent to your email.','err');return;}
     _btnLoading(btn,true);_pmMsg('Verifying...','inf');
-    _apiFetch(SCRIPT_URL+'?'+new URLSearchParams({action:'verify_otp',email:_verifiedEmail,otp:otp,ajax:'1'}))
+    _apiFetch(SCRIPT_URL+'?'+new URLSearchParams({action:'verify_otp',email:_verifiedEmail,otp:otp,plan:curPlan,ajax:'1'}))
       .then(function(data){
         if(!data||!data.success){_btnLoading(btn,false);_pmMsg((data&&data.error)||'Incorrect code. Please try again.','err');return;}
         _otpVerified=true;
@@ -2206,7 +2209,7 @@
     // code the moment it lands, independent of when the response comes back. verify
     // still needs the session, but that exists before the email is ever delivered.
     _gotoOtpStep(email,'Sending your 6-digit code to '+email+'...');
-    _apiFetch(SCRIPT_URL+'?'+new URLSearchParams({action:'send_otp',email:email,phone:phone,ajax:'1'}))
+    _apiFetch(SCRIPT_URL+'?'+new URLSearchParams({action:'send_otp',email:email,phone:phone,plan:curPlan,ajax:'1'}))
       .then(function(data){
         if(!data){_pmMsg('If the code did not arrive, tap Resend code.','inf');return;}
         if(!data.success){_pmMsg(data.error||'Could not send the code. Tap Resend code to try again.','err');return;}
