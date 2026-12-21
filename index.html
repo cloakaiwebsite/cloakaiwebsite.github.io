@@ -421,11 +421,11 @@
                 set NEWSBAR_ENABLED = false to hide
      Edit the .news-bar-text span to change the message.
      ═══════════════════════════════════════════════════════ -->
-<script>var NEWSBAR_ENABLED = false;</script>
+<script>var NEWSBAR_ENABLED = true;</script>
 <div id="news-bar">
   <div class="news-bar-inner">
-    <span class="news-bar-text">🔥 Upgrade CloakAI to v17.0.0 available!</span>
-    <a href="https://github.com/cloakaiwebsite/releases/releases/download/app/CloakAI-Setup.exe" class="news-bar-cta" onclick="window.trackEvent&amp;&amp;trackEvent('Newsbar','Download','Win')">Update now →</a>
+    <span class="news-bar-text">⚡ Prices rising soon. Lock in CloakAI at today's price.</span>
+    <a href="/#pricing" class="news-bar-cta" onclick="window.trackEvent&amp;&amp;trackEvent('Newsbar','Pricing','PriceRise')">See plans →</a>
     <button class="news-bar-close" id="news-bar-close" aria-label="Dismiss">×</button>
   </div>
 </div>
@@ -2285,37 +2285,108 @@
   <div class="sup-card">
     <button class="sup-close" onclick="closeSup(null)">&times;</button>
     <div class="sup-title">💬 Support</div>
-    <div class="sup-sub">We reply within 24 hours. You'll get a ticket ID by email.</div>
+    <div class="sup-sub">Verify your email first, then we reply within 24 hours with a ticket ID.</div>
     <div class="sup-field"><label class="sup-label" for="sup-name">Your Name</label><input class="sup-input" id="sup-name" type="text" placeholder="Rahul Sharma" autocomplete="name"></div>
     <div class="sup-field"><label class="sup-label" for="sup-email">Email Address</label><input class="sup-input" id="sup-email" type="email" placeholder="you@email.com" autocomplete="email"></div>
+    <div class="sup-field"><label class="sup-label" for="sup-phone">Phone Number</label><input class="sup-input" id="sup-phone" type="tel" placeholder="10-digit mobile" autocomplete="tel" maxlength="15"></div>
     <div class="sup-field"><label class="sup-label" for="sup-subj">Subject</label><input class="sup-input" id="sup-subj" type="text" placeholder="e.g. App not launching, License issue..."></div>
     <div class="sup-field"><label class="sup-label" for="sup-msg">Message</label><textarea class="sup-input" id="sup-msg" rows="3" placeholder="Describe your issue..."></textarea></div>
-    <button class="sup-btn" id="sup-send" onclick="sendTicket()">Send Message</button>
+    <div class="sup-field" id="sup-otp-wrap" style="display:none">
+      <label class="sup-label" for="sup-otp">Enter the 6-digit code sent to your email</label>
+      <input class="sup-input" id="sup-otp" type="text" inputmode="numeric" maxlength="6" placeholder="------" autocomplete="one-time-code">
+      <button type="button" id="sup-resend" onclick="supResend()" style="display:none;margin-top:8px;background:none;border:none;color:var(--gg);font-size:.82rem;cursor:pointer;padding:0;">Resend code</button>
+    </div>
+    <button class="sup-btn" id="sup-send" onclick="supPrimary()">Verify email</button>
     <div class="sup-msg" id="sup-resp"></div>
   </div>
 </div>
 <script>
-  function openSup(){document.getElementById('sup-mo').classList.add('open');document.body.style.overflow='hidden';}
-  function closeSup(e){if(e&&e.target!==e.currentTarget)return;document.getElementById('sup-mo').classList.remove('open');document.body.style.overflow='';}
-  function sendTicket(){
-    var name=(document.getElementById('sup-name').value||'').trim();
-    var email=(document.getElementById('sup-email').value||'').trim().toLowerCase();
-    var subj=(document.getElementById('sup-subj').value||'').trim()||'Support Request';
-    var msg=(document.getElementById('sup-msg').value||'').trim();
-    var resp=document.getElementById('sup-resp'),btn=document.getElementById('sup-send');
-    if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){resp.textContent='Please enter a valid email.';resp.className='sup-msg err';return;}
-    if(!msg||msg.length<10){resp.textContent='Please describe your issue briefly.';resp.className='sup-msg err';return;}
+  // Support tickets now require EMAIL OTP VERIFICATION before a ticket is created.
+  // This stops the flood of tickets sent from mistyped / fake email addresses: the
+  // user cannot proceed until they receive and enter the code we email them, so the
+  // email on every ticket is proven real and theirs. It reuses the SAME proven
+  // send_otp / verify_otp backend the checkout uses (which needs a phone), with its
+  // OWN state so it never touches the payment flow. (Client-side gate: it guarantees
+  // a valid, owned email for normal users; it is not a server-enforced control.)
+  var _supStage='form', _supResendTimer=null;
+  function _supG(id){return document.getElementById(id);}
+  function supReset(){
+    _supStage='form';
+    var w=_supG('sup-otp-wrap'); if(w)w.style.display='none';
+    var o=_supG('sup-otp'); if(o)o.value='';
+    var b=_supG('sup-send'); if(b){b.disabled=false;b.textContent='Verify email';}
+    var r=_supG('sup-resend'); if(r)r.style.display='none';
+    if(_supResendTimer){clearInterval(_supResendTimer);_supResendTimer=null;}
+  }
+  function openSup(){supReset();_supG('sup-mo').classList.add('open');document.body.style.overflow='hidden';}
+  function closeSup(e){if(e&&e.target!==e.currentTarget)return;_supG('sup-mo').classList.remove('open');document.body.style.overflow='';}
+  function _supFields(){
+    return {
+      name:(_supG('sup-name').value||'').trim(),
+      email:(_supG('sup-email').value||'').trim().toLowerCase(),
+      phone:(_supG('sup-phone').value||'').replace(/[^0-9+]/g,'').trim(),
+      subj:(_supG('sup-subj').value||'').trim()||'Support Request',
+      msg:(_supG('sup-msg').value||'').trim()
+    };
+  }
+  function supPrimary(){ if(_supStage==='otp') return supVerifyAndSend(); return supSendCode(); }
+  function supSendCode(){
+    var f=_supFields(),resp=_supG('sup-resp'),btn=_supG('sup-send');
+    if(!f.email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)){resp.textContent='Please enter a valid email.';resp.className='sup-msg err';return;}
+    if(!f.phone||f.phone.replace(/[^0-9]/g,'').length<10){resp.textContent='Please enter a valid 10-digit phone number.';resp.className='sup-msg err';return;}
+    if(!f.msg||f.msg.length<10){resp.textContent='Please describe your issue briefly.';resp.className='sup-msg err';return;}
     if(SCRIPT_URL.includes('REPLACE')){resp.textContent='Support not yet configured. Email support@cloakai.in';resp.className='sup-msg err';return;}
-    btn.disabled=true;resp.textContent='Sending...';resp.className='sup-msg inf';
-    _apiFetch(SCRIPT_URL+'?'+new URLSearchParams({action:'create_ticket',name:name||'User',email:email,subject:subj,message:msg,ajax:'1'}))
+    btn.disabled=true;resp.textContent='Sending a code to your email...';resp.className='sup-msg inf';
+    _apiFetch(SCRIPT_URL+'?'+new URLSearchParams({action:'send_otp',email:f.email,phone:f.phone,ajax:'1'}))
       .then(function(d){
         btn.disabled=false;
-        if(d.success){resp.textContent='✓ Ticket '+d.ticket_id+' created. Check your email!';resp.className='sup-msg ok';setTimeout(function(){document.getElementById('sup-name').value='';document.getElementById('sup-email').value='';document.getElementById('sup-subj').value='';document.getElementById('sup-msg').value='';resp.textContent='';btn.disabled=false;closeSup(null);},3500);}
-        else{resp.textContent=d.error||'Something went wrong. Please try again.';resp.className='sup-msg err';}
+        if(d&&d.success){
+          _supStage='otp';
+          _supG('sup-otp-wrap').style.display='';
+          btn.textContent='Verify & send ticket';
+          resp.textContent='We sent a 6-digit code to '+f.email+'. Enter it to send your ticket.';resp.className='sup-msg ok';
+          var o=_supG('sup-otp'); if(o)o.focus();
+          _supStartResend();
+        } else {resp.textContent=(d&&d.error)||'Could not send the code. Please try again.';resp.className='sup-msg err';}
       })
       .catch(function(err){btn.disabled=false;resp.textContent=_apiErrMsg(err)+' You can also email support@cloakai.in directly.';resp.className='sup-msg err';});
   }
-  document.getElementById('sup-msg').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.ctrlKey)sendTicket();});
+  function supVerifyAndSend(){
+    var f=_supFields(),resp=_supG('sup-resp'),btn=_supG('sup-send');
+    var otp=(_supG('sup-otp').value||'').replace(/[^0-9]/g,'').trim();
+    if(otp.length<4){resp.textContent='Enter the code from your email.';resp.className='sup-msg err';return;}
+    btn.disabled=true;resp.textContent='Verifying...';resp.className='sup-msg inf';
+    _apiFetch(SCRIPT_URL+'?'+new URLSearchParams({action:'verify_otp',email:f.email,otp:otp,ajax:'1'}))
+      .then(function(d){
+        if(!(d&&d.success)){btn.disabled=false;resp.textContent=(d&&d.error)||'That code is not correct. Please try again.';resp.className='sup-msg err';return;}
+        resp.textContent='Email verified. Creating your ticket...';resp.className='sup-msg inf';
+        return _apiFetch(SCRIPT_URL+'?'+new URLSearchParams({action:'create_ticket',name:f.name||'User',email:f.email,subject:f.subj,message:f.msg,ajax:'1'}))
+          .then(function(t){
+            btn.disabled=false;
+            if(t&&t.success){
+              resp.textContent='✓ Ticket '+t.ticket_id+' created. Check your email!';resp.className='sup-msg ok';
+              setTimeout(function(){['sup-name','sup-email','sup-phone','sup-subj','sup-msg','sup-otp'].forEach(function(id){var el=_supG(id);if(el)el.value='';});resp.textContent='';supReset();closeSup(null);},3500);
+            } else {resp.textContent=(t&&t.error)||'Something went wrong creating the ticket. Please try again.';resp.className='sup-msg err';}
+          });
+      })
+      .catch(function(err){btn.disabled=false;resp.textContent=_apiErrMsg(err)+' You can also email support@cloakai.in directly.';resp.className='sup-msg err';});
+  }
+  function supResend(){
+    if(_supResendTimer)return;
+    var f=_supFields(),resp=_supG('sup-resp');
+    if(!f.email||f.phone.replace(/[^0-9]/g,'').length<10)return;
+    _apiFetch(SCRIPT_URL+'?'+new URLSearchParams({action:'send_otp',email:f.email,phone:f.phone,ajax:'1'}))
+      .then(function(d){ if(d&&d.success){resp.textContent='A new code was sent.';resp.className='sup-msg ok';_supStartResend();} else {resp.textContent=(d&&d.error)||'Could not resend. Try again shortly.';resp.className='sup-msg err';} })
+      .catch(function(){resp.textContent='Could not resend. Try again shortly.';resp.className='sup-msg err';});
+  }
+  function _supStartResend(){
+    var b=_supG('sup-resend'); if(!b)return;
+    var n=30; b.style.display='';b.disabled=true;b.textContent='Resend code in '+n+'s';
+    if(_supResendTimer)clearInterval(_supResendTimer);
+    _supResendTimer=setInterval(function(){ n--; if(n<=0){clearInterval(_supResendTimer);_supResendTimer=null;b.disabled=false;b.textContent='Resend code';} else {b.textContent='Resend code in '+n+'s';} },1000);
+  }
+  document.getElementById('sup-msg').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.ctrlKey)supPrimary();});
+  document.getElementById('sup-otp').addEventListener('keydown',function(e){if(e.key==='Enter')supPrimary();});
   // Let another page hand a user straight into the ticket form: cloakai.in/?support=1
   // Other pages (payment-result.html) have no ticket form of their own, and a bare
   // mailto: link silently does nothing on a device with no mail client configured,

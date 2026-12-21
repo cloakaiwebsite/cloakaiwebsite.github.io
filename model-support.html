@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="google-adsense-account" content="ca-pub-4276388839695004">
+  <link rel="stylesheet" href="theme.css?v=20261013"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow"><meta name="theme-color" content="#0f3d2e">
+  <meta name="description" content="CloakAI model and app support schedule: which AI models power CloakAI, when older models retire, and why keeping the app updated matters.">
+  <title>Model &amp; App Support Schedule - CloakAI</title>
+  <style>
+    .wrap{max-width:860px;margin:0 auto;padding:60px 20px 100px;}
+    .ph{text-align:center;padding:50px 0 40px;}
+    .ph .tag{display:inline-block;background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);color:var(--gg);padding:5px 16px;border-radius:20px;font-size:.8rem;font-weight:600;margin-bottom:16px;}
+    .ph h1{font-size:2.6rem;font-weight:900;letter-spacing:-1px;margin-bottom:10px;}.ph p{color:#666;font-size:.88rem;}
+    .bc{background:rgba(15,61,46,.12);border:1px solid rgba(46,204,113,.12);border-radius:18px;padding:40px;}
+    .bc h2{color:var(--gg);font-size:1.05rem;font-weight:700;margin:26px 0 9px;padding-left:12px;border-left:3px solid var(--gg);}
+    .bc h2:first-child{margin-top:0;}
+    .bc p{color:#b0b8c8;font-size:.9rem;line-height:1.8;margin-bottom:10px;}
+    .bc ul{margin:8px 0 14px 20px;color:#9aa5b8;font-size:.88rem;line-height:1.8;}.bc li{margin-bottom:4px;}
+    .bc a{color:var(--gg);}.bc strong{color:#e2e8f0;}
+    .good{background:rgba(46,204,113,.07);border:1px solid rgba(46,204,113,.2);border-radius:10px;padding:16px 18px;color:#34D399;font-size:.9rem;margin:14px 0;}
+    .note{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:10px;padding:14px 16px;color:#F59E0B;font-size:.87rem;margin:14px 0;}
+    .tbl{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.88rem;}
+    .tbl th,.tbl td{text-align:left;padding:11px 12px;border-bottom:1px solid rgba(46,204,113,.12);color:#b0b8c8;vertical-align:top;}
+    .tbl th{color:var(--gg);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;}
+    .tbl td strong{color:#e2e8f0;}
+    .tbl td small{color:#64748b;display:block;margin-top:3px;font-size:.8rem;}
+    .st{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.76rem;font-weight:600;white-space:nowrap;}
+    .st-active{background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.3);color:#34D399;}
+    .st-soon{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:#F59E0B;}
+    .st-ret{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);color:#EF4444;}
+    .cta-row{text-align:center;margin:26px 0 4px;}
+    .cta-row a{display:inline-block;background:var(--gg);color:#032410;font-weight:700;padding:12px 26px;border-radius:12px;text-decoration:none;font-size:.92rem;}
+    @media(max-width:620px){.ph h1{font-size:2rem;}.bc{padding:22px;}.tbl th,.tbl td{padding:9px 7px;font-size:.82rem;}}
+  </style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cg"></div>
+<div class="bg-anim"><div class="fog"></div></div>
+<div id="particles"></div>
+<!-- News bar (shared pattern). Edit the .news-bar-text span to change the message. -->
+<script>var NEWSBAR_ENABLED = true;</script>
+<div id="news-bar">
+  <div class="news-bar-inner">
+    <span class="news-bar-text">⚡ Prices rising soon. Lock in CloakAI at today's price.</span>
+    <a href="/#pricing" class="news-bar-cta" onclick="window.trackEvent&amp;&amp;trackEvent('Newsbar','Pricing','PriceRise')">See plans →</a>
+    <button class="news-bar-close" id="news-bar-close" aria-label="Dismiss">×</button>
+  </div>
+</div>
+<script>(function(){if(!NEWSBAR_ENABLED)document.getElementById('news-bar').style.display='none';})();</script>
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <img src="logo-email.png" width="30" height="30" alt="CloakAI" style="border-radius:5px;">
+      CloakAI
+    </a>
+    <nav id="mnav">
+      <a href="index.html#demo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10.5 8.5l5.5 3.5-5.5 3.5z"/></svg>Demo</a>
+      <a href="index.html#features"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.3L19.5 10l-5.3 2.2L12 17.5l-2.2-5.3L4.5 10l5.3-1.7z"/></svg>Features</a>
+      <a href="index.html#pricing"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg>Pricing</a>
+      <a href="how-to-use.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.4a2.3 2.3 0 114 1.8c-.7.7-1.8 1.1-1.8 2.1"/><path d="M12 17h.01"/></svg>How to use?</a>
+      <a href="license-info.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4"/><path d="M10.8 12.7L20 3.5"/><path d="M17 6.5l2.5 2.5"/></svg>License &amp; Referral</a>
+      <a href="https://github.com/cloakaiwebsite/releases/releases/download/app/CloakAI-Setup.exe" onclick="window.trackEvent&amp;&amp;trackEvent('Nav','Download','Win')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11"/><path d="M7.5 10l4.5 4.5 4.5-4.5"/><path d="M4 19.5h16"/></svg>Desktop App</a>
+      <a href="index.html#pricing" class="nav-cta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M12.5 6l6 6-6 6"/></svg>Get Access</a>
+    </nav>
+    <button class="ham" id="ham-btn" onclick="toggleNav()" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="ph">
+    <div class="tag">Support schedule</div>
+    <h1>Model &amp; App Support</h1>
+    <p>Which AI models power CloakAI, when older ones retire, and why keeping the app updated matters.</p>
+  </div>
+  <div class="bc">
+
+    <h2>Why this page exists</h2>
+    <p>CloakAI runs on AI models for two things: generating your answers and turning speech into text (transcription). These models are provided by our AI partner and are improved and replaced over time. When a model is retired, any older CloakAI build still relying on it will stop producing answers or transcripts until you update.</p>
+    <p>Keeping CloakAI on the latest version means you always run on the current, fastest and most accurate models, with no interruption during a call.</p>
+
+    <h2>AI model schedule</h2>
+    <table class="tbl">
+      <thead><tr><th>Model</th><th>Used for</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>GPT-6 Luna</strong><small>Latest CloakAI</small></td>
+          <td>Answers, Screen Scan, Chat</td>
+          <td><span class="st st-active">Active (current)</span></td>
+        </tr>
+        <tr>
+          <td><strong>gpt-4o-mini</strong><small>Older CloakAI builds</small></td>
+          <td>Answers on previous versions</td>
+          <td><span class="st st-soon">Retires 14 Jan 2027</span></td>
+        </tr>
+        <tr>
+          <td><strong>New transcription model</strong><small>Latest CloakAI</small></td>
+          <td>Speech to text</td>
+          <td><span class="st st-active">Active (current)</span></td>
+        </tr>
+        <tr>
+          <td><strong>whisper-1</strong><small>Current and older builds</small></td>
+          <td>Speech to text on previous versions</td>
+          <td><span class="st st-soon">Retires 26 Feb 2027</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note">Retirement dates are set by our AI model provider and are shown here as guidance. We move each CloakAI release to a newer model well before the old one is retired, so an up to date app is never affected.</div>
+
+    <h2>CloakAI app versions</h2>
+    <table class="tbl">
+      <thead><tr><th>Version</th><th>Status</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>18.0.0 and newer</strong></td>
+          <td><span class="st st-active">Supported</span></td>
+          <td>Runs on the current models. Nothing to do.</td>
+        </tr>
+        <tr>
+          <td><strong>16.x and 17.x</strong></td>
+          <td><span class="st st-soon">Update recommended</span></td>
+          <td>Still working. Update to move to the newest models and features before the older ones retire.</td>
+        </tr>
+        <tr>
+          <td><strong>v14 and earlier</strong></td>
+          <td><span class="st st-ret">Retired</span></td>
+          <td>These older builds no longer work. Please install the latest version.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>What you need to do</h2>
+    <div class="good">Keep CloakAI updated. Each new version moves you to the latest models automatically, so you never lose answers or transcription mid interview. If you are on an older build, download the latest version below and activate with the same license key.</div>
+    <ul>
+      <li>Your license key and remaining hours are unchanged when you update.</li>
+      <li>Updating is a fresh install of the latest version, then activate with your existing key.</li>
+      <li>If anything does not work after updating, email <a href="mailto:support@cloakai.in">support@cloakai.in</a>.</li>
+    </ul>
+
+    <div class="cta-row">
+      <a href="https://github.com/cloakaiwebsite/releases/releases/download/app/CloakAI-Setup.exe" onclick="window.trackEvent&amp;&amp;trackEvent('ModelSupport','Download','Win')">Download the latest CloakAI</a>
+    </div>
+
+    <h2>Questions</h2>
+    <p>Email <strong><a href="mailto:support@cloakai.in">support@cloakai.in</a></strong>. We provide support over email every day.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo-email.png" width="22" height="22" alt="CloakAI" style="border-radius:4px;">
+    CloakAI
+  </div>
+  <p class="footer-tagline">The AI that only you can see.</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="blog.html">Blog</a>
+    <a href="about.html">About</a>
+    <a href="how-to-use.html">How to use?</a>
+    <a href="license-info.html">License &amp; Referral</a>
+    <a href="index.html#pricing">Pricing</a>
+    <a href="contact.html">Contact</a>
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="refund.html">Refund</a>
+    <a href="dmca.html">DMCA</a>
+    <a href="model-support.html">Model support</a>
+    <a href="https://github.com/cloakaiwebsite/releases/releases/download/app/CloakAI-Setup.exe">Download Windows</a>
+    <a href="https://github.com/cloakaiwebsite/releases/releases/download/app/CloakAI-macOS.dmg">Download Mac</a>
+  </div>
+  <div class="footer-copy">© 2026 CloakAI. All rights reserved. &nbsp;·&nbsp; support@cloakai.in</div>
+  <div class="footer-disc">CloakAI is an assistive productivity tool. Users are solely responsible for complying with the rules and policies of any meeting, assessment, or organisation. CloakAI does not endorse misrepresentation of any kind.</div>
+</footer>
+<script src="layout.js?v=20261013"></script>
+</body></html>

@@ -275,13 +275,22 @@ document.querySelectorAll('#mnav a').forEach(function(a){
   // "Cookie settings" link in the footer (where one exists), to change the choice later.
   function addFooterLink(){
     try{
-      var f=document.querySelector('footer'); if(!f||f.querySelector('[data-ck-settings]')) return;
+      var f=document.querySelector('footer'); if(!f) return;
+      var links=f.querySelector('.footer-links');
+      // Model + app support (retirement schedule) link, injected site-wide so every
+      // page carries it without editing each footer. Idempotent: skipped where the
+      // page already hardcodes it (model-support.html) or on a second call.
+      if(links && !links.querySelector('a[href="model-support.html"]')){
+        var ms=document.createElement('a'); ms.href='model-support.html'; ms.textContent='Model support';
+        links.appendChild(ms);
+      }
+      // Cookie settings link, once.
+      if(f.querySelector('[data-ck-settings]')) return;
       var a=document.createElement('a'); a.href='#'; a.setAttribute('data-ck-settings','');
       a.className='ck-set-link'; a.textContent='Cookie settings'; a.style.cursor='pointer';
       a.addEventListener('click',function(e){ e.preventDefault(); window.cloakCookieSettings(); });
       // Put it IN the footer links row so it matches the other links (greyed, same row),
       // on mobile and desktop. Fall back to the footer end only if that row is missing.
-      var links=f.querySelector('.footer-links');
       if(links){ links.appendChild(a); }
       else { f.appendChild(document.createTextNode(' · ')); f.appendChild(a); }
     }catch(e){}
