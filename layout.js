@@ -297,3 +297,20 @@ document.querySelectorAll('#mnav a').forEach(function(a){
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addFooterLink); else addFooterLink();
 })();
+
+// macOS-not-supported note, injected just above the footer site-wide (one edit, every
+// page). Idempotent: skipped on a second call. Matches the muted footer tone.
+(function(){
+  function addMacNote(){
+    try{
+      var f=document.querySelector('footer'); if(!f||!f.parentNode) return;
+      if(document.querySelector('[data-mac-note]')) return;
+      var d=document.createElement('div');
+      d.setAttribute('data-mac-note','');
+      d.textContent='Note: macOS is not supported at the moment. CloakAI runs on Windows 10 and 11.';
+      d.style.cssText='text-align:center;font-size:.8rem;line-height:1.5;color:#64748b;max-width:880px;margin:0 auto;padding:18px 20px 4px;';
+      f.parentNode.insertBefore(d, f);
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addMacNote); else addMacNote();
+})();
