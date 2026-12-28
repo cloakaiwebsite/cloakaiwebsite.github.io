@@ -43,7 +43,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="favicon-180.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CloakAI","description":"Invisible AI interview assistant for Windows. Hidden from screenshare. Real-time AI answers only you can see.","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11","offers":[{"@type":"Offer","price":"499","priceCurrency":"INR","name":"1 Hour Pack"},{"@type":"Offer","price":"999","priceCurrency":"INR","name":"3 Hour Pack"},{"@type":"Offer","price":"1899","priceCurrency":"INR","name":"6 Hour Pack"},{"@type":"Offer","price":"2699","priceCurrency":"INR","name":"9 Hour Pack"}],"url":"https://cloakai.in","screenshot":"https://cloakai.in/og-image.png","featureList":"Invisible to screenshare, Real-time AI answers, Auto-listens, Session transcript, Screen capture analysis"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CloakAI","description":"Invisible AI interview assistant for Windows. Hidden from screenshare. Real-time AI answers only you can see.","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11","offers":[{"@type":"Offer","price":"599","priceCurrency":"INR","name":"1 Hour Pack"},{"@type":"Offer","price":"1299","priceCurrency":"INR","name":"3 Hour Pack"},{"@type":"Offer","price":"2199","priceCurrency":"INR","name":"6 Hour Pack"},{"@type":"Offer","price":"2999","priceCurrency":"INR","name":"9 Hour Pack"}],"url":"https://cloakai.in","screenshot":"https://cloakai.in/og-image.png","featureList":"Invisible to screenshare, Real-time AI answers, Auto-listens, Session transcript, Screen capture analysis"}</script>
   <style>
     :root{--cb:rgba(15,61,46,.6);--gb:1px solid rgba(46,204,113,.3);}
     body{background:var(--bg);color:var(--tc);overflow-x:hidden;min-height:100vh;}
@@ -438,10 +438,10 @@
   const SCRIPT_URL = 'https://app.cloakai.in';
   const BYPASS = false;
   const PLANS = {
-    mini:   {name:'1 Hour Pack',oldPrice:'₹699',price:'₹499',period:'1 hour of AI time',rate:'₹499/hr',label:'Get 1 Hour Pack',usdOld:'$21',usd:'$15',usdRate:'$15/hr'},
-    starter:{name:'3 Hour Pack',oldPrice:'₹1,799',price:'₹999',period:'3 hours of AI time',rate:'₹333/hr',label:'Get 3 Hour Pack',usdOld:'$45',usd:'$25',usdRate:'$8/hr'},
-    basic:  {name:'6 Hour Pack',oldPrice:'₹3,799',price:'₹1,899',period:'6 Hours of AI time',rate:'₹317/hr',label:'Get 6 Hour Pack',usdOld:'$90',usd:'$45',usdRate:'$8/hr'},
-    pro:    {name:'9 Hour Pack',oldPrice:'₹5,999',price:'₹2,699',period:'9 hours of AI time',rate:'₹300/hr',label:'Get 9 Hour Pack',usdOld:'$144',usd:'$65',usdRate:'$7/hr'},
+    mini:   {name:'1 Hour Pack',oldPrice:'₹899',price:'₹599',period:'1 hour of AI time',rate:'₹599/hr',label:'Get 1 Hour Pack',usdOld:'$27',usd:'$18',usdRate:'$18/hr'},
+    starter:{name:'3 Hour Pack',oldPrice:'₹1,999',price:'₹1,299',period:'3 hours of AI time',rate:'₹433/hr',label:'Get 3 Hour Pack',usdOld:'$50',usd:'$33',usdRate:'$11/hr'},
+    basic:  {name:'6 Hour Pack',oldPrice:'₹3,999',price:'₹2,199',period:'6 Hours of AI time',rate:'₹367/hr',label:'Get 6 Hour Pack',usdOld:'$90',usd:'$53',usdRate:'$9/hr'},
+    pro:    {name:'9 Hour Pack',oldPrice:'₹5,999',price:'₹2,999',period:'9 hours of AI time',rate:'₹333/hr',label:'Get 9 Hour Pack',usdOld:'$144',usd:'$72',usdRate:'$8/hr'},
   };
   // Sends the homepage funnel to GA4. This was a console.log stub, so every CTA,
   // download and checkout step on this page recorded NOTHING for the whole life of
@@ -625,7 +625,7 @@
     <div class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:var(--gg)"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.551H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg> Windows 10 &amp; 11 </div>
   </div>
   <div class="cta-group">
-    <a href="#pricing" class="btn" onclick="trackEvent('Hero','CTA','Pricing')">Get Access from <span id="hero-from">₹499</span></a>
+    <a href="#pricing" class="btn" onclick="trackEvent('Hero','CTA','Pricing')">Get Access from <span id="hero-from">₹599</span></a>
     <div class="dl-stack">
       <span class="dl-tag">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -898,21 +898,18 @@
   <div style="text-align:center;margin-bottom:28px;">
     <div data-no-convert style="display:inline-block;background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);border-radius:10px;padding:10px 20px;font-size:.82rem;color:#64748B;line-height:1.65;">
       Competitors charge <span style="color:#EF4444;text-decoration:line-through;font-weight:600;" id="cmp-rate">₹400/hr+</span> for similar AI time &nbsp;&middot;&nbsp;
-      <strong style="color:#34D399;">CloakAI offers from <span id="cmp-ours">₹300/hr</span></strong> &nbsp;&middot;&nbsp; Timer pauses when app is closed
+      <strong style="color:#34D399;">CloakAI offers from <span id="cmp-ours">₹333/hr</span></strong> &nbsp;&middot;&nbsp; Timer pauses when app is closed
     </div>
   </div>
   <div class="pricing-grid">
     <div class="pc" data-plan="mini">
       <h3>Mini</h3>
-      <!-- 699 > 499 is a 200 saving, i.e. 28.6%, which rounds to 29 and NOT to 30.
-           Every other badge on this page rounds by half a point or less (1799>999 is
-           44.5, shown as 45). The discount is the one number a buyer can check with
-           their own arithmetic, so this card is not the place to be the outlier.
-           A round 30% would need an anchor of 713 or 714, which is not a round price:
-           you can have a round anchor or a round percentage here, not both. -->
-      <div class="pc-old"><span class="pc-old-amt">&#8377;699</span> <span class="pc-discount">29% OFF</span></div>
-      <div class="pc-price"><sup>&#8377;</sup>499</div>
-      <div class="pc-rate">&#8377;499 per AI hour</div>
+      <!-- 899 > 599 is a 300 saving, i.e. 33.4%, shown as 33. The discount is the one
+           number a buyer can check with their own arithmetic, so keep anchor, price and
+           percentage internally consistent. -->
+      <div class="pc-old"><span class="pc-old-amt">&#8377;899</span> <span class="pc-discount">33% OFF</span></div>
+      <div class="pc-price"><sup>&#8377;</sup>599</div>
+      <div class="pc-rate">&#8377;599 per AI hour</div>
       <div class="pc-per">1 hour of AI time</div>
       <ul class="pc-feats">
         <li>Every feature unlocked, nothing held back</li>
@@ -925,9 +922,9 @@
     </div>
     <div class="pc" data-plan="starter">
       <h3>Starter</h3>
-      <div class="pc-old"><span class="pc-old-amt">₹1,799</span> <span class="pc-discount">45% OFF</span></div>
-      <div class="pc-price"><sup>₹</sup>999</div>
-      <div class="pc-rate">₹333 per AI hour</div>
+      <div class="pc-old"><span class="pc-old-amt">₹1,999</span> <span class="pc-discount">35% OFF</span></div>
+      <div class="pc-price"><sup>₹</sup>1,299</div>
+      <div class="pc-rate">₹433 per AI hour</div>
       <div class="pc-per">3 hours of AI time</div>
       <ul class="pc-feats">
         <li>Every feature unlocked, nothing held back</li>
@@ -941,9 +938,9 @@
     <div class="pc pop" data-plan="basic">
       <div class="pc-badge-pop">MOST USERS BUY BASIC</div>
       <h3>Basic</h3>
-      <div class="pc-old"><span class="pc-old-amt">₹3,799</span> <span class="pc-discount">50% OFF</span></div>
-      <div class="pc-price"><sup>₹</sup>1,899</div>
-      <div class="pc-rate">₹317 per AI hour</div>
+      <div class="pc-old"><span class="pc-old-amt">₹3,999</span> <span class="pc-discount">45% OFF</span></div>
+      <div class="pc-price"><sup>₹</sup>2,199</div>
+      <div class="pc-rate">₹367 per AI hour</div>
       <div class="pc-per">6 Hours of AI time</div>
       <ul class="pc-feats">
         <li>Every feature unlocked, nothing held back</li>
@@ -956,9 +953,9 @@
     </div>
     <div class="pc" data-tier="pro" data-plan="pro">
       <h3>Pro</h3>
-      <div class="pc-old"><span class="pc-old-amt">₹5,999</span> <span class="pc-discount" style="background:rgba(167,139,250,.15);border-color:rgba(167,139,250,.3);color:#A78BFA;">55% OFF</span></div>
-      <div class="pc-price"><sup>₹</sup>2,699</div>
-      <div class="pc-rate">₹300 per AI hour</div>
+      <div class="pc-old"><span class="pc-old-amt">₹5,999</span> <span class="pc-discount" style="background:rgba(167,139,250,.15);border-color:rgba(167,139,250,.3);color:#A78BFA;">50% OFF</span></div>
+      <div class="pc-price"><sup>₹</sup>2,999</div>
+      <div class="pc-rate">₹333 per AI hour</div>
       <div class="pc-per">9 hours of AI time</div>
       <div class="pc-rounds" style="color:#A78BFA;background:rgba(167,139,250,.1);">Enough for 9 full sessions</div>
       <ul class="pc-feats">
@@ -1540,9 +1537,9 @@
     <div class="faq-item"><div class="faq-q">Is my audio or conversation stored anywhere? <span class="ic">+</span></div><div class="faq-a">No. Audio is captured on your device, processed in real time, and immediately discarded after the response is generated. We do not record, store, or have access to any audio or conversation content from your sessions.</div></div>
     <div class="faq-item"><div class="faq-q">What is your refund policy? <span class="ic">+</span></div><div class="faq-a">All sales are final because license keys are generated and delivered instantly. We strongly recommend testing on your computer before purchasing using the free trial. See our full <a href="refund.html" style="color:var(--gg)">Refund Policy</a> for the limited exceptions that apply.</div></div>
     <div class="faq-item"><div class="faq-q">How do I contact support? <span class="ic">+</span></div><div class="faq-a">Email us at <a href="mailto:support@cloakai.in" style="color:var(--gg)">support@cloakai.in</a>. We provide 24/7 support over email. For urgent issues during an ongoing call, include the word URGENT in your subject line.</div></div>
-    <div class="faq-item"><div class="faq-q">How is CloakAI different from Parakeet AI? <span class="ic">+</span></div><div class="faq-a">CloakAI uses a system-level Windows display method that cannot be captured even by the Windows Snipping Tool or OBS. Parakeet and similar tools often use transparent windows that may still appear as a black or visible rectangle in certain capture scenarios. CloakAI is also significantly cheaper at ₹300/hr vs ₹400+ for competitors. We offer features no competitor currently has: session transcript saving, answer history browse mid-call, screen capture analysis, and deep context-aware tailoring.</div></div>
+    <div class="faq-item"><div class="faq-q">How is CloakAI different from Parakeet AI? <span class="ic">+</span></div><div class="faq-a">CloakAI uses a system-level Windows display method that cannot be captured even by the Windows Snipping Tool or OBS. Parakeet and similar tools often use transparent windows that may still appear as a black or visible rectangle in certain capture scenarios. CloakAI is also significantly cheaper at ₹333/hr vs ₹400+ for competitors. We offer features no competitor currently has: session transcript saving, answer history browse mid-call, screen capture analysis, and deep context-aware tailoring.</div></div>
     <div class="faq-item"><div class="faq-q">Can the Snipping Tool or Windows screenshot capture CloakAI's overlay? <span class="ic">+</span></div><div class="faq-a">No. The CloakAI overlay cannot be captured by the Windows Snipping Tool, Windows screenshot shortcuts (Win+Shift+S), OBS, or any screen recording software. The exclusion operates below the application layer, at the display driver level.</div></div>
-    <div class="faq-item"><div class="faq-q">What makes CloakAI the best value in the market? <span class="ic">+</span></div><div class="faq-a">At ₹300 per hour on the Pro plan, CloakAI is priced lower than any comparable tool we are aware of. The STARTER plan at ₹999 covers a full 3-hour window. Compare this to international competitors that charge $40 to $50 per session with fewer features.</div></div>
+    <div class="faq-item"><div class="faq-q">What makes CloakAI the best value in the market? <span class="ic">+</span></div><div class="faq-a">At ₹333 per hour on the Pro plan, CloakAI is priced lower than any comparable tool we are aware of. The STARTER plan at ₹1,299 covers a full 3-hour window. Compare this to international competitors that charge $40 to $50 per session with fewer features.</div></div>
   </div>
 </section>
 </div><!-- /wrap -->
@@ -1739,7 +1736,7 @@
      onclick="openQuick()" onkeydown="if(event.key==='Enter'||event.key===' '){openQuick();event.preventDefault();}">
   <div class="buy-bar-info">
     <span class="buy-bar-title">Get CloakAI</span>
-    <span class="buy-bar-sub">Plans starting at <b id="sticky-from">₹499</b></span>
+    <span class="buy-bar-sub">Plans starting at <b id="sticky-from">₹599</b></span>
   </div>
   <div class="buy-bar-feats">
     <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>Instant answers</span>
@@ -1993,7 +1990,7 @@
     // comparison pages are researched facts and are NOT rewritten.
     var cr=document.getElementById('cmp-rate'),co=document.getElementById('cmp-ours');
     if(cr)cr.textContent=_isIntl()?'$30/hr+':'₹400/hr+';
-    if(co)co.textContent=_isIntl()?'$7/hr':'₹300/hr';
+    if(co)co.textContent=_isIntl()?'$8/hr':'₹333/hr';
     _renderSticky();
   }
   // Mobile sticky bar "starting at" price (the cheapest plan, mini).
