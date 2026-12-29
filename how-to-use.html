@@ -519,16 +519,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
         <li>App launches automatically</li>
       </ul>
     </div>
-    <div class="install-card mac">
-      <div class="install-badge badge-b"> macOS (Intel &amp; M1/M2/M3)</div>
-      <h4>Mac</h4>
-      <ul>
-        <li>Download <strong>CloakAI.dmg</strong></li>
-        <li>Open DMG → drag to Applications</li>
-        <li>First launch: right-click → <strong>Open</strong></li>
-        <li>Allow Microphone when macOS asks</li>
-      </ul>
-    </div>
+    <!-- Mac install card removed: CloakAI is Windows-only, no macOS build is distributed. Restore in the same change that ships signed, notarized macOS builds. -->
   </div>
 
   <div class="info-box warn">
@@ -823,11 +814,6 @@ Reduced API latency by 40% with Redis caching.</p>
     </div>
   </div>
 
-  <div class="info-box warn">
-    <div class="label">macOS, grant Screen Recording once</div>
-    <p>System Settings → Privacy &amp; Security → Screen Recording → enable CloakAI. Only needed on first use.</p>
-  </div>
-
   <h2 style="margin-top:32px;">Ask a Follow-up with Chat</h2>
   <p class="lead" style="margin-top:6px;">Need to dig deeper into an answer, or ask something in your own words? Open <strong style="color:var(--purple)">💬 Chat</strong> or press <kbd>Ctrl+Shift+C</kbd>.</p>
 
@@ -991,10 +977,6 @@ Reduced API latency by 40% with Redis caching.</p>
   <h4 style="color:var(--g);margin:22px 0 4px;">Scan, Chat &amp; answers</h4>
   <div class="faq-list">
     <div class="faq">
-      <div class="faq-q">Screen Scan not working on macOS <span class="ic">+</span></div>
-      <div class="faq-a">Go to <strong>System Settings → Privacy &amp; Security → Screen Recording</strong>, find CloakAI and enable it, then restart the app. Only needed once.</div>
-    </div>
-    <div class="faq">
       <div class="faq-q">How do I ask a follow-up question? <span class="ic">+</span></div>
       <div class="faq-a">Open <strong>Chat</strong> from the controls row or press <kbd>Ctrl+Shift+C</kbd>. Type your question in your own words. Chat uses your resume and job details for context, and can even answer about what is on your screen.</div>
     </div>
@@ -1016,7 +998,7 @@ Reduced API latency by 40% with Redis caching.</p>
   <div class="faq-list">
     <div class="faq">
       <div class="faq-q">Can others see CloakAI? <span class="ic">+</span></div>
-      <div class="faq-a">No. The app uses system-level APIs (WDA_EXCLUDEFROMCAPTURE on Windows, NSWindowSharingNone on Mac) that make the window impossible to capture by Zoom, Teams, Meet, OBS, or even the Windows Snipping Tool. Only someone physically looking at your screen in the same room could see it.</div>
+      <div class="faq-a">No. The app uses a system-level API (WDA_EXCLUDEFROMCAPTURE on Windows) that makes the window impossible to capture by Zoom, Teams, Meet, OBS, or even the Windows Snipping Tool. Only someone physically looking at your screen in the same room could see it.</div>
     </div>
     <div class="faq">
       <div class="faq-q">Where are my saved transcripts? <span class="ic">+</span></div>
@@ -1056,10 +1038,7 @@ Reduced API latency by 40% with Redis caching.</p>
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.551H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
       Windows
     </a>
-    <a href="https://github.com/cloakaiwebsite/releases/releases/download/app/CloakAI-macOS.dmg" class="btn-s" style="border-color:rgba(59,130,246,.4);color:#60a5fa;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="#60a5fa"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-      Mac
-    </a>
+    <!-- Mac download button removed: CloakAI is Windows-only. Restore when a signed macOS build ships. -->
   </div>
 </div>
 
